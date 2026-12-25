@@ -26,8 +26,8 @@
   "vars": {
     "ENQUIRY_FROM": "enquiries@kosaroadways.co.in",
     "SITE_ORIGIN": "https://kosaroadways.co.in",
-    "CF_ACCESS_TEAM_DOMAIN": "REPLACE_WITH_ACCESS_TEAM_DOMAIN",
-    "CF_ACCESS_AUD": "REPLACE_WITH_ACCESS_APPLICATION_AUD"
+    "CF_ACCESS_TEAM_DOMAIN": "kosa-roadways.cloudflareaccess.com",
+    "CF_ACCESS_AUD": "88d0fde704faeed5df8e049f456beb512a1aaf4943896cbb0015fd73fefd211f"
   },
   "send_email": [
     {
@@ -58,3 +58,4 @@
     }
   ]
 }
+
