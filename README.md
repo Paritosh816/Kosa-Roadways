@@ -22,7 +22,7 @@ node --test tests/cms.test.mjs
 
 ## One-time Cloudflare setup
 
-1. Create a KV namespace for the site content and replace `REPLACE_WITH_CMS_CONTENT_KV_NAMESPACE_ID` in `wrangler.jsonc` with its namespace ID.
+1. The `kosa-site-content` KV namespace has been created and its binding is in `wrangler.jsonc`.
 2. Create a Cloudflare Access self-hosted application for `kosaroadways.co.in/admin*`. Use an allow policy for the site owner’s email and the email one-time PIN identity provider.
 3. Put the Access team domain and the new application’s audience tag in `CF_ACCESS_TEAM_DOMAIN` and `CF_ACCESS_AUD` in `wrangler.jsonc`.
 4. Keep the existing `ENQUIRY_EMAIL` and `ENQUIRY_LIMIT` bindings. Do not add their values to Git.
