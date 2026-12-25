@@ -1,6 +1,6 @@
 # Kosa Roadways site and content dashboard
 
-This source package contains the Kosa Roadways Cloudflare Worker, public website, and a protected content editor. The source starts from the locally available Kosa Worker project, and the About page has been brought up to date with the current live page checked on 25 December 2026. The production Worker still has newer dashboard edits than the local source; review those differences before connecting production deployments.
+This source package contains the Kosa Roadways Cloudflare Worker, public website, and protected content editor. The source starts from the locally available Kosa Worker project, and the About page has been brought up to date with the current live page checked on 25 December 2026. Production also has newer SEO, tracking, and image updates that must be reconciled before connecting production deployments.
 
 ## Architecture
 
@@ -8,8 +8,16 @@ This source package contains the Kosa Roadways Cloudflare Worker, public website
 - `site.mjs` renders the public pages, including the current About page.
 - `public/admin.html` is the Kosa branded editor for the homepage hero, global navigation, header phone number, and footer.
 - `cms-content.mjs` defines safe defaults and field size limits.
-- The editor stores drafts and published content in Cloudflare KV. **Save draft** does not change the public site. **Publish to website** makes a saved draft live.
-- Cloudflare Access must protect `https://kosaroadways.co.in/admin*`. The Worker verifies the Access JWT signature, issuer, expiry, and application audience before allowing content reads or writes.
+- The editor stores drafts and published content in the Cloudflare KV namespace `kosa-site-content`. **Save draft** does not change the public site. **Publish to website** makes a saved draft live.
+- Cloudflare Access protects `https://kosaroadways.co.in/admin*`. Its Allow policy matches the owner email. The Worker verifies the Access JWT signature, issuer, expiry, and application audience before allowing content reads or writes.
+
+## Cloudflare setup status
+
+- Zero Trust Free is active. Team domain: `kosa-roadways.cloudflareaccess.com`.
+- The self-hosted Access app `Kosa Roadways Content Dashboard` protects `kosaroadways.co.in/admin*` and has an owner-only Allow policy.
+- The `kosa-site-content` KV namespace is created and its binding is present in `wrangler.jsonc`.
+- The Access team domain and app audience are configured in `wrangler.jsonc`. These are identifiers, not secret credentials.
+- The Worker production deployment has not been changed. Its current production source contains newer SEO, Search Console, GTM, and asset updates than this dashboard source. Reconcile those updates before any preview or production deploy so they are preserved.
 
 ## Local build and checks
 
@@ -20,18 +28,9 @@ node build.mjs
 node --test tests/cms.test.mjs
 ```
 
-## One-time Cloudflare setup
-
-1. The `kosa-site-content` KV namespace has been created and its binding is in `wrangler.jsonc`.
-2. Create a Cloudflare Access self-hosted application for `kosaroadways.co.in/admin*`. Use an allow policy for the site owner’s email and the email one-time PIN identity provider.
-3. Put the Access team domain and the new application’s audience tag in `CF_ACCESS_TEAM_DOMAIN` and `CF_ACCESS_AUD` in `wrangler.jsonc`.
-4. Keep the existing `ENQUIRY_EMAIL` and `ENQUIRY_LIMIT` bindings. Do not add their values to Git.
-5. Build the generated pages with `node build.mjs`, then deploy a preview and verify public pages, enquiries, the Access login, draft saving, and publishing.
-
-The Access application and KV namespace have not been created yet. The placeholders deliberately prevent an unconfigured dashboard from being deployed as a working editor.
+Before deployment, verify public pages and enquiry delivery, then verify the Access login, draft saving, and publishing in a preview environment. Production requires separate explicit authorization.
 
 ## Git and deployment
 
-The GitHub repository is `Paritosh816/Kosa-Roadways`. Cloudflare does not currently have a Git deployment connected to the production Worker. Connect it only after the source review and one-time Access/KV setup. Configure `node build.mjs` as the build command and `npx wrangler deploy` as the deploy command. Use branch previews for review and reserve the production branch for changes the owner approves to go live.
+The GitHub repository is `Paritosh816/Kosa-Roadways` and is public. It contains website source and public assets, not Access tokens or Worker secret values. Cloudflare does not currently have a Git deployment connected to the production Worker. Configure `node build.mjs` as the build command and `npx wrangler deploy` as the deploy command only after reconciling the newer production changes. Use branch previews for review and reserve production for changes the owner approves to go live.
 
-No credentials, Access tokens, KV IDs, or Worker secret values belong in this repository.
