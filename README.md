@@ -35,4 +35,3 @@ The Access application and KV namespace have not been created yet. The placehold
 The GitHub repository is `Paritosh816/Kosa-Roadways`. Cloudflare does not currently have a Git deployment connected to the production Worker. Connect it only after the source review and one-time Access/KV setup. Configure `node build.mjs` as the build command and `npx wrangler deploy` as the deploy command. Use branch previews for review and reserve the production branch for changes the owner approves to go live.
 
 No credentials, Access tokens, KV IDs, or Worker secret values belong in this repository.
-

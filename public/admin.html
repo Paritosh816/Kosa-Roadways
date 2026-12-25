@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en-IN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="theme-color" content="#0c2441">
+  <title>Website editor | Kosa Roadways</title>
+  <link rel="icon" href="/assets/kosa-favicon.png" type="image/png">
+  <link rel="stylesheet" href="/admin.css">
+  <script src="/admin.js" defer></script>
+</head>
+<body>
+  <div class="shell">
+    <aside class="sidebar">
+      <a class="brand" href="/" aria-label="Kosa Roadways home"><img src="/assets/kosa-roadways-logo.png" alt="Kosa Roadways"></a>
+      <div class="site-label"><i></i><span><strong>Kosa Roadways</strong><small>kosaroadways.co.in</small></span></div>
+      <nav aria-label="Dashboard sections"><a class="active" href="#overview">Overview</a><a href="#home">Home page</a><a href="#header">Header & navigation</a><a href="#footer">Footer</a></nav>
+      <div class="sidebar-note">Website dashboard<br><span>Sign-in protected by Cloudflare Access</span></div>
+    </aside>
+    <main id="overview">
+      <header class="topbar"><span>Website <b>/</b> Content editor</span><div><a href="/" target="_blank" rel="noreferrer">View live site ↗</a><button id="save" type="submit" form="content-form" disabled>Save draft</button><button id="publish" type="button" disabled>Publish to website</button></div></header>
+      <section class="welcome"><div><p class="eyebrow">KOSA ROADWAYS · WEBSITE MANAGEMENT</p><h1>Website content</h1><p>Update the homepage, navigation and office details shown across Kosa Roadways.</p></div><span class="status" id="status" role="status" aria-live="polite">Loading saved content…</span></section>
+      <div class="notice"><b aria-hidden="true">i</b><p><strong>Secure editor with draft review</strong><br>Save your draft as you work. The public website updates only after you select Publish to website.</p></div>
+      <form id="content-form">
+        <section class="card" id="home"><div class="card-head"><div><p class="eyebrow">HOME PAGE</p><h2>Hero section</h2></div><span class="section-state">Homepage</span></div>
+          <label>Small heading<input name="home.eyebrow" maxlength="120" required></label>
+          <label>Main heading<input name="home.title" maxlength="120" required></label>
+          <label>Supporting text<textarea name="home.description" rows="3" maxlength="250" required></textarea></label>
+          <label>Primary button text<input name="home.button" maxlength="120" required></label>
+          <div class="draft-preview"><span class="eyebrow">TEXT PREVIEW</span><strong id="preview-title"></strong><p id="preview-description"></p><span id="preview-button" class="preview-button"></span></div>
+        </section>
+        <section class="card" id="header"><div class="card-head"><div><p class="eyebrow">GLOBAL CONTENT</p><h2>Header & navigation</h2></div><span class="section-state">All pages</span></div>
+          <label>Phone number<input name="header.phone" maxlength="120" required></label>
+          <label>Phone link<input name="header.phoneTel" maxlength="120" required></label>
+          <fieldset><legend>Navigation labels</legend><div class="two-col"><label>Home<input name="nav.home" maxlength="120" required></label><label>Services<input name="nav.services" maxlength="120" required></label><label>Clients<input name="nav.clients" maxlength="120" required></label><label>About Us<input name="nav.about" maxlength="120" required></label><label>Contact Us<input name="nav.contact" maxlength="120" required></label></div></fieldset>
+        </section>
+        <section class="card" id="footer"><div class="card-head"><div><p class="eyebrow">GLOBAL CONTENT</p><h2>Footer</h2></div><span class="section-state">All pages</span></div>
+          <div class="two-col"><label>Tagline · first line<input name="footer.tagline1" maxlength="120" required></label><label>Tagline · second line<input name="footer.tagline2" maxlength="120" required></label></div>
+          <fieldset><legend>Explore links</legend><div class="two-col"><label>Services<input name="footer.nav.services" maxlength="120" required></label><label>Clients<input name="footer.nav.clients" maxlength="120" required></label><label>About Us<input name="footer.nav.about" maxlength="120" required></label><label>Contact Us<input name="footer.nav.contact" maxlength="120" required></label></div></fieldset>
+          <label>Office heading<input name="footer.officeHeading" maxlength="120" required></label>
+          <label>Address line<input name="footer.address" maxlength="120" required></label>
+          <label>City and postal address<input name="footer.locality" maxlength="250" required></label>
+          <div class="two-col"><label>Email address<input name="footer.email" type="email" maxlength="120" required></label><label>Email link<input name="footer.emailHref" maxlength="120" required></label></div>
+        </section>
+        <div class="form-actions"><span id="save-note">Save a draft first, then publish it when you are ready.</span><div><button id="save-bottom" type="submit" disabled>Save draft</button> <button id="publish-bottom" type="button" disabled>Publish to website</button></div></div>
+      </form>
+      <footer class="app-footer"><span>Kosa Roadways · Website dashboard</span><span>Secure sign-in by Cloudflare Access</span></footer>
+    </main>
+  </div>
+</body>
+</html>
